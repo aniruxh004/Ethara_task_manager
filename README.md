@@ -1,6 +1,6 @@
-# TaskProof RBAC
+# TaskVisor
 
-TaskProof RBAC is a MERN web application for assigning work to registered members, tracking deadlines, collecting image proof, and allowing an admin to verify or reject submitted work.
+TaskVisor is a MERN web application for assigning work to registered members, tracking deadlines, collecting image proof, and allowing an admin to verify or reject submitted work.
 
 ## Project Overview
 
@@ -119,21 +119,6 @@ For evaluation, create one admin account and at least one member account. Then l
 8. Open the submitted proof.
 9. Approve or reject the task.
 
-## Railway Deployment
-
-This project includes `railway.json`, which tells Railway how to build and start the app.
-
-Railway build command:
-
-```bash
-npm run build
-```
-
-Railway start command:
-
-```bash
-npm start
-```
 
 The production build works as follows:
 
@@ -144,25 +129,6 @@ The production build works as follows:
 
 Because of this, only one Railway service is required.
 
-## Purpose Of `railway.json`
-
-`railway.json` prevents Railway from guessing the deployment commands. It explicitly defines:
-
-- The build command: `npm run build`
-- The start command: `npm start`
-- The restart behavior if the service fails
-
-This makes deployment more predictable for evaluation.
-
-## Verification
-
-The project was checked with:
-
-```bash
-npm run build
-```
-
-Server JavaScript files were also checked with Node syntax validation.
 
 ## Notes
 
