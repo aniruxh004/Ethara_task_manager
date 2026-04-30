@@ -33,21 +33,31 @@ const AdminDashboard = () => {
 
   const update = (event) => setForm({ ...form, [event.target.name]: event.target.value });
 
-  const createTask = async (event) => {
-    event.preventDefault();
-    setMessage("");
-    setBusy(true);
-    try {
-      const task = await api("/api/tasks", { method: "POST", body: JSON.stringify(form) });
-      setTasks([task, ...tasks]);
-      setForm({ ...initialTask, assignedTo: members[0]?._id || "" });
-      setMessage("Task assigned successfully.");
-    } catch (err) {
-      setMessage(err.message);
-    } finally {
-      setBusy(false);
-    }
-  };
+const createTask = async (event) => {
+  event.preventDefault();
+  setMessage("");
+  setBusy(true);
+  try {
+    const payload = {
+      ...form,
+      deadline: new Date(form.deadline).toISOString()
+    };
+
+    const task = await api("/api/tasks", {
+      method: "POST",
+      body: JSON.stringify(payload)
+    });
+
+    setTasks([task, ...tasks]);
+    setForm({ ...initialTask, assignedTo: members[0]?._id || "" });
+    setMessage("Task assigned successfully.");
+  } catch (err) {
+    setMessage(err.message);
+  } finally {
+    setBusy(false);
+  }
+};
+
 
   const verifyTask = async (id, decision) => {
     const adminNote = decision === "rejected" ? window.prompt("Reason for rejection") || "" : "";
